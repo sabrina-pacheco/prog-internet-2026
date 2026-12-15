@@ -1,17 +1,34 @@
-// js/utils/formatters.js
+// js/utils/formatter.js
+
+// Formata valores monetários em reais
 export function formatarMoeda(valor) {
-const num = parseFloat(valor) || 0;
-return num.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    const num = parseFloat(valor) || 0;
+
+    return num.toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+    });
 }
+
+// Formata números de telefone
 export function formatarTelefone(fone) {
-const digits = (fone || '').replace(/\D/g, '');
-if (digits.length === 11) {
-return digits.replace(/^(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
+    const digits = (fone || '').replace(/\D/g, '');
+
+    if (digits.length === 11) {
+        return digits.replace(
+            /^(\d{2})(\d{5})(\d{4})/,
+            '($1) $2-$3'
+        );
+    }
+
+    return fone;
 }
-return fone;
-}
+
+// Trata textos antes da inserção no HTML
 export function escapeHtml(texto) {
-const div = document.createElement('div');
-div.textContent = texto;
-return div.innerHTML;
+    const div = document.createElement('div');
+
+    div.textContent = texto;
+
+    return div.innerHTML;
 }
